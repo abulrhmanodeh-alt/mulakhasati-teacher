@@ -90,10 +90,6 @@ a{color:var(--b)}
   <div id="tMsg"></div>
 </div>
 <div class="stats"><div class="stat"><b id="sAll">0</b>ملخصاتي المرفوعة</div><div class="stat"><b id="sSub">0</b>مواد مختلفة</div><div class="stat"><b id="sLast">—</b>آخر رفع</div></div>
-<details class="panel" style="margin:0 0 20px" id="setBox"><summary style="cursor:pointer;font-weight:700">إعدادات «الملخص» (مفتاح Gemini)</summary>
-  <p class="meta">الصق مفتاح Gemini من Google AI Studio. يُحفظ في قاعدة البيانات، لا في GitHub. الحالة: <b id="kState">…</b></p>
-  <form id="kForm" style="display:flex;gap:8px;flex-wrap:wrap"><input id="kVal" type="password" placeholder="AQ.… أو AIza…" style="flex:1 1 240px" autocomplete="off"><button class="btn" id="kGo">حفظ المفتاح</button></form>
-</details>
 <section class="res"><h2>ملخصاتي</h2><div class="list" id="mine"><div class="empty">جارٍ التحميل…</div></div></section>
 </div>
 </main>
@@ -102,7 +98,7 @@ a{color:var(--b)}
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
-import { getFirestore, collection, doc, writeBatch, query, where, getDocs, getDoc, setDoc } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { getFirestore, collection, doc, writeBatch, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 import { firebaseConfig, GRADES, SUBJECTS, STUDENT_SITE } from "./config.js";
 
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -122,7 +118,7 @@ $("lForm").onsubmit=async e=>{e.preventDefault();$("lGo").disabled=true;
   $("lGo").disabled=false};
 $("out").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("who").classList.toggle("hide",!u);
-  if(u){$("whoName").textContent=u.email;loadMine();keyState()}});
+  if(u){$("whoName").textContent=u.email;loadMine()}});
 
 let file=null;
 const showFile=()=>{$("drop").classList.toggle("has",!!file);$("dropT").textContent=file?file.name:"اسحب ملف PDF هنا أو اضغط للاختيار";$("dropS").textContent=file?(file.size/1048576).toFixed(1)+" ميجابايت":"حتى 8 ميجابايت"};
@@ -148,9 +144,6 @@ $("tForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;if(!u)
   catch(x){console.error(x);msg("tMsg","تعذّر الرفع. تأكد من الاتصال وأعد المحاولة.")}
   $("up").disabled=false;setTimeout(()=>$("pb").classList.add("hide"),800)};
 
-async function keyState(){try{const s=await getDoc(doc(db,"config","gemini"));$("kState").textContent=s.exists()&&s.data().key?"مفعّل ✓":"غير مضاف"}catch(x){$("kState").textContent="—"}}
-$("kForm").onsubmit=async e=>{e.preventDefault();const v=$("kVal").value.trim();if(v.length<20)return toast("المفتاح غير صحيح");
-  $("kGo").disabled=true;try{await setDoc(doc(db,"config","gemini"),{key:v,by:auth.currentUser.email,at:Date.now()});$("kVal").value="";toast("تم حفظ المفتاح ✓");keyState()}catch(x){console.error(x);toast("تعذّر الحفظ")}$("kGo").disabled=false};
 async function loadMine(){const u=auth.currentUser,box=$("mine");
   try{const s=await getDocs(query(collection(db,"summaries"),where("uid","==",u.uid)));
     const L=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
