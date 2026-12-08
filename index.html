@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ملخصاتي للمعلم — متوسطة إبراهيم العبدالوهاب</title>
+<meta name="robots" content="noindex">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans+Arabic:wght@400;600;700&family=Readex+Pro:wght@600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f6f5f0,#10151a);--card:light-dark(#fff,#18212a);--ink:light-dark(#141b22,#e9eef3);--mut:light-dark(#5d6873,#9fadba);--b:light-dark(#173f5f,#5aa2d6);--b2:light-dark(#e3edf5,#1d2d3b);--gold:#d9a52b;--line:light-dark(#dde3e8,#2a3744);--red:#c8362f}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.65 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Readex Pro",sans-serif;line-height:1.2;margin:0;text-wrap:balance}
+.wrap{max-width:980px;margin:auto;padding:0 max(4vw,16px)}
+button,input,select{font:inherit;font-size:16px}button{cursor:pointer}:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.hide{display:none!important}
+header{background:#173f5f;color:#fff;padding:18px 0 80px}
+.bar{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:10px;font-family:"Readex Pro";font-size:24px;font-weight:700}
+.tag{background:var(--gold);color:#2a1f00;border-radius:8px;padding:2px 10px;font-size:14px}
+.who{display:flex;gap:8px;align-items:center;font-size:14px}
+.who button{background:rgba(255,255,255,.15);color:#fff;border:0;border-radius:10px;padding:8px 14px;min-height:40px}
+.school{color:var(--gold);font-weight:600;margin:28px 0 4px}
+header h1{font-size:clamp(28px,5vw,42px)}header p{margin:.4em 0 0;color:#d4e3ef;max-width:62ch}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:clamp(18px,3vw,32px);margin-top:-56px;box-shadow:0 14px 40px -20px rgba(0,0,0,.35)}
+.form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+label{display:grid;gap:6px;font-weight:600;font-size:15px}
+input,select{border:1.5px solid var(--line);background:var(--bg);color:var(--ink);border-radius:12px;padding:11px 12px;min-height:48px;width:100%}
+.full{grid-column:1/-1}
+.drop{border:2px dashed var(--line);border-radius:16px;padding:28px;text-align:center;color:var(--mut);background:var(--bg);cursor:pointer;transition:border-color .2s,background .2s}
+.drop.over,.drop.has{border-color:var(--b);background:var(--b2);color:var(--ink)}
+.drop b{display:block;font-size:18px;color:var(--ink)}
+.btn{background:var(--b);color:#fff;border:0;border-radius:12px;padding:12px 26px;font-weight:700;min-height:48px}
+.btn:disabled{opacity:.5}
+.bar2{height:10px;background:var(--b2);border-radius:99px;overflow:hidden;margin-top:12px}.bar2 i{display:block;height:100%;width:0;background:linear-gradient(90deg,var(--b),var(--gold));transition:width .3s}
+.note{font-size:14px;border-radius:12px;padding:10px 14px;margin-top:12px}
+.warn{background:light-dark(#fff6dd,#2c2613);border:1px solid light-dark(#f0d68a,#5b4c1e)}
+.ok{background:var(--b2);border:1px solid var(--line)}
+.stats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:28px 0 14px}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+.stat b{display:block;font-family:"Readex Pro";font-size:30px;color:var(--b)}
+.res{margin-bottom:60px}.res h2{font-size:22px;margin-bottom:12px}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:14px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;animation:rise .35s both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}}
+.pdf{width:42px;height:52px;border-radius:6px;background:var(--red);color:#fff;display:grid;place-items:center;font-weight:700;font-size:12px}
+.item h3{font-size:16px}.meta{color:var(--mut);font-size:14px}
+.date{background:var(--gold);color:#2a1f00;border-radius:6px;padding:1px 8px;font-size:13px;font-weight:700;white-space:nowrap}
+.del{background:transparent;border:1.5px solid var(--red);color:var(--red);border-radius:10px;padding:8px 12px;min-height:44px}
+.empty{color:var(--mut);background:var(--card);border:1px dashed var(--line);border-radius:14px;padding:22px;text-align:center}
+.login{max-width:420px;margin-inline:auto}
+.toast{position:fixed;left:50%;bottom:24px;transform:translate(-50%,140px);background:var(--ink);color:var(--bg);padding:12px 20px;border-radius:12px;z-index:30;transition:transform .35s;font-weight:600}
+.toast.on{transform:translate(-50%,0)}
+a{color:var(--b)}
+@media(max-width:600px){.form,.stats{grid-template-columns:minmax(0,1fr)}.item{grid-template-columns:auto minmax(0,1fr)}.del{grid-column:1/-1}}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <div class="bar"><div class="logo">ملخصاتي <span class="tag">للمعلم</span></div><div class="who hide" id="who"><span id="whoName"></span><button id="out">خروج</button></div></div>
+  <p class="school">متوسطة إبراهيم العبدالوهاب</p>
+  <h1>شارك ملخصاتك مع طلابك</h1>
+  <p>ارفع ملخصك بصيغة PDF، وحدد الصف والمادة واسم الدرس، ويظهر فورًا في <a href="#" id="studentLink" style="color:#fff">موقع الطلاب</a> مع تاريخ الرفع.</p>
+</div></header>
+
+<main class="wrap">
+<div class="panel login" id="loginBox">
+  <h2 style="font-size:22px;margin-bottom:14px">دخول المعلم</h2>
+  <form id="lForm" style="display:grid;gap:12px">
+    <label>البريد الإلكتروني<input id="lEmail" type="email" required autocomplete="username"></label>
+    <label>كلمة المرور<input id="lPass" type="password" required autocomplete="current-password"></label>
+    <button class="btn" id="lGo">دخول</button>
+  </form>
+  <div id="lMsg"></div>
+  <p class="meta">ما عندك حساب؟ اطلب من إدارة الموقع إضافتك كمعلم.</p>
+</div>
+
+<div class="hide" id="app">
+<div class="panel">
+  <h2 style="font-size:22px;margin-bottom:16px">ارفع ملخصًا جديدًا</h2>
+  <form class="form" id="tForm">
+    <label class="full">اسم المعلم كما يظهر للطلاب<input id="tName" required placeholder="أ. محمد العتيبي"></label>
+    <label>الصف<select id="tGrade"></select></label>
+    <label>المادة<select id="tSubj"></select></label>
+    <label class="full">اسم الدرس<input id="tLesson" required placeholder="مثال: المعادلات الخطية"></label>
+    <label class="full drop" id="drop"><b id="dropT">اسحب ملف PDF هنا أو اضغط للاختيار</b><span id="dropS">حتى 8 ميجابايت</span><input type="file" id="tFile" accept="application/pdf" class="hide"></label>
+    <div class="full"><button class="btn" id="up">رفع الملخص</button><div class="bar2 hide" id="pb"><i id="pbi"></i></div></div>
+  </form>
+  <div id="tMsg"></div>
+</div>
+<div class="stats"><div class="stat"><b id="sAll">0</b>ملخصاتي المرفوعة</div><div class="stat"><b id="sSub">0</b>مواد مختلفة</div><div class="stat"><b id="sLast">—</b>آخر رفع</div></div>
+<section class="res"><h2>ملخصاتي</h2><div class="list" id="mine"><div class="empty">جارٍ التحميل…</div></div></section>
+</div>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import { getAuth, onAuthStateChanged, signInWithEmailAndPassword, signOut } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
+import { getFirestore, collection, doc, writeBatch, query, where, getDocs } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+import { firebaseConfig, GRADES, SUBJECTS, STUDENT_SITE } from "./config.js";
+
+const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
+const $=id=>document.getElementById(id);
+const esc=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const toast=t=>{const e=$("toast");e.textContent=t;e.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>e.classList.remove("on"),2600)};
+const msg=(el,t,ok)=>$(el).innerHTML=`<div class="note ${ok?"ok":"warn"}">${esc(t)}</div>`;
+const fmt=t=>new Date(t).toLocaleDateString("ar-SA-u-ca-gregory-nu-latn",{year:"numeric",month:"long",day:"numeric"});
+$("studentLink").href=STUDENT_SITE;
+$("tGrade").innerHTML=GRADES.map(x=>`<option>${x}</option>`).join("");
+$("tSubj").innerHTML=SUBJECTS.map(x=>`<option>${x}</option>`).join("");
+try{$("tName").value=localStorage.getItem("mkT")||"";const p=JSON.parse(localStorage.getItem("mkTP")||"{}");if(p.g)$("tGrade").value=p.g;if(p.s)$("tSubj").value=p.s}catch(e){}
+
+$("lForm").onsubmit=async e=>{e.preventDefault();$("lGo").disabled=true;
+  try{await signInWithEmailAndPassword(auth,$("lEmail").value.trim(),$("lPass").value)}
+  catch(x){msg("lMsg","البريد أو كلمة المرور غير صحيحة.")}
+  $("lGo").disabled=false};
+$("out").onclick=()=>signOut(auth);
+onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("who").classList.toggle("hide",!u);
+  if(u){$("whoName").textContent=u.email;loadMine()}});
+
+let file=null;
+const showFile=()=>{$("drop").classList.toggle("has",!!file);$("dropT").textContent=file?file.name:"اسحب ملف PDF هنا أو اضغط للاختيار";$("dropS").textContent=file?(file.size/1048576).toFixed(1)+" ميجابايت":"حتى 8 ميجابايت"};
+$("tFile").onchange=e=>{file=e.target.files[0]||null;showFile()};
+$("drop").ondragover=e=>{e.preventDefault();$("drop").classList.add("over")};
+$("drop").ondragleave=()=>$("drop").classList.remove("over");
+$("drop").ondrop=e=>{e.preventDefault();$("drop").classList.remove("over");const f=e.dataTransfer.files[0];if(f&&f.type==="application/pdf"){file=f;showFile()}else toast("الملف يجب أن يكون PDF")};
+
+const CH=700*1024;
+const b64=buf=>{let s="";const a=new Uint8Array(buf);for(let i=0;i<a.length;i+=32768)s+=String.fromCharCode.apply(null,a.subarray(i,i+32768));return btoa(s)};
+$("tForm").onsubmit=async e=>{e.preventDefault();const u=auth.currentUser;if(!u)return;
+  if(!file)return msg("tMsg","اختر ملف الملخص بصيغة PDF.");
+  if(file.type!=="application/pdf")return msg("tMsg","الملف يجب أن يكون PDF.");
+  if(file.size>8*1048576)return msg("tMsg","حجم الملف أكبر من 8 ميجابايت. صغّره ثم أعد المحاولة.");
+  $("up").disabled=true;$("pb").classList.remove("hide");$("pbi").style.width="5%";$("tMsg").innerHTML="";
+  try{const buf=await file.arrayBuffer(),n=Math.ceil(buf.byteLength/CH),sid=doc(collection(db,"summaries")).id;
+    for(let i=0;i<n;i++){const bt=writeBatch(db);bt.set(doc(collection(db,"chunks")),{sid,i,uid:u.uid,data:b64(buf.slice(i*CH,(i+1)*CH))});await bt.commit();$("pbi").style.width=(5+85*(i+1)/n)+"%"}
+    const d={teacher:$("tName").value.trim(),grade:$("tGrade").value,subject:$("tSubj").value,lesson:$("tLesson").value.trim(),parts:n,size:file.size,createdAt:Date.now(),uid:u.uid,email:u.email};
+    const bt=writeBatch(db);bt.set(doc(db,"summaries",sid),d);await bt.commit();$("pbi").style.width="100%";
+    try{localStorage.setItem("mkT",d.teacher);localStorage.setItem("mkTP",JSON.stringify({g:d.grade,s:d.subject}))}catch(x){}
+    $("tLesson").value="";file=null;$("tFile").value="";showFile();toast("تم الرفع ✓");
+    msg("tMsg",`تم رفع الملخص، وظهر لطلاب ${d.grade} في مادة ${d.subject}.`,true);loadMine()}
+  catch(x){console.error(x);msg("tMsg","تعذّر الرفع. تأكد من الاتصال وأعد المحاولة.")}
+  $("up").disabled=false;setTimeout(()=>$("pb").classList.add("hide"),800)};
+
+async function loadMine(){const u=auth.currentUser,box=$("mine");
+  try{const s=await getDocs(query(collection(db,"summaries"),where("uid","==",u.uid)));
+    const L=s.docs.map(d=>({id:d.id,...d.data()})).sort((a,b)=>b.createdAt-a.createdAt);
+    $("sAll").textContent=L.length;$("sSub").textContent=new Set(L.map(d=>d.subject)).size;$("sLast").textContent=L[0]?fmt(L[0].createdAt):"—";
+    box.innerHTML=L.length?L.map(d=>`<div class="item"><div class="pdf">PDF</div><div><h3>${esc(d.lesson)}</h3><div class="meta">${esc(d.subject)} · ${esc(d.grade)}</div><span class="date">${esc(fmt(d.createdAt))}</span></div><button class="del" data-id="${esc(d.id)}">حذف</button></div>`).join(""):`<div class="empty">لم ترفع أي ملخص بعد. ابدأ بأول ملخص من الأعلى.</div>`}
+  catch(x){console.error(x);box.innerHTML=`<div class="empty">تعذّر تحميل ملخصاتك.</div>`}}
+$("mine").onclick=async e=>{const b=e.target.closest(".del");if(!b)return;
+  if(b.dataset.c!=="1"){b.dataset.c="1";b.textContent="تأكيد الحذف؟";return}
+  b.disabled=true;const u=auth.currentUser;
+  try{const ch=await getDocs(query(collection(db,"chunks"),where("sid","==",b.dataset.id),where("uid","==",u.uid)));
+    const bt=writeBatch(db);ch.docs.forEach(d=>bt.delete(d.ref));bt.delete(doc(db,"summaries",b.dataset.id));await bt.commit();toast("تم الحذف");loadMine()}
+  catch(x){console.error(x);b.textContent="تعذّر الحذف";b.disabled=false}};
+</script>
+</body>
+</html>
