@@ -68,12 +68,12 @@ a{color:var(--b)}
 <div class="panel login" id="loginBox">
   <h2 style="font-size:22px;margin-bottom:14px">دخول المعلم</h2>
   <form id="lForm" style="display:grid;gap:12px">
-    <label>البريد الإلكتروني<input id="lEmail" type="email" required autocomplete="username"></label>
+    <label>اسم المستخدم<input id="lEmail" type="text" required autocomplete="username" autocapitalize="none" spellcheck="false" dir="ltr"></label>
     <label>كلمة المرور<input id="lPass" type="password" required autocomplete="current-password"></label>
     <button class="btn" id="lGo">دخول</button>
   </form>
   <div id="lMsg"></div>
-  <p class="meta">ما عندك حساب؟ اطلب من إدارة الموقع إضافتك كمعلم.</p>
+  <p class="meta">حساب موحّد لجميع معلمي المدرسة. اطلب اسم المستخدم وكلمة المرور من إدارة الموقع.</p>
 </div>
 
 <div class="hide" id="app">
@@ -113,12 +113,12 @@ $("tSubj").innerHTML=SUBJECTS.map(x=>`<option>${x}</option>`).join("");
 try{$("tName").value=localStorage.getItem("mkT")||"";const p=JSON.parse(localStorage.getItem("mkTP")||"{}");if(p.g)$("tGrade").value=p.g;if(p.s)$("tSubj").value=p.s}catch(e){}
 
 $("lForm").onsubmit=async e=>{e.preventDefault();$("lGo").disabled=true;
-  try{await signInWithEmailAndPassword(auth,$("lEmail").value.trim(),$("lPass").value)}
-  catch(x){msg("lMsg","البريد أو كلمة المرور غير صحيحة.")}
+  try{await signInWithEmailAndPassword(auth,(v=>v.includes("@")?v:v+"@mulakhasati.com")($("lEmail").value.trim().toLowerCase()),$("lPass").value)}
+  catch(x){msg("lMsg","اسم المستخدم أو كلمة المرور غير صحيحة.")}
   $("lGo").disabled=false};
 $("out").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hide",!!u);$("app").classList.toggle("hide",!u);$("who").classList.toggle("hide",!u);
-  if(u){$("whoName").textContent=u.email;loadMine()}});
+  if(u){$("whoName").textContent=u.email.split("@")[0];loadMine()}});
 
 let file=null;
 const showFile=()=>{$("drop").classList.toggle("has",!!file);$("dropT").textContent=file?file.name:"اسحب ملف PDF هنا أو اضغط للاختيار";$("dropS").textContent=file?(file.size/1048576).toFixed(1)+" ميجابايت":"حتى 8 ميجابايت"};
